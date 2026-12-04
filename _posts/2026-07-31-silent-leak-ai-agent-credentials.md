@@ -1,5 +1,6 @@
 ---
 title: "The Silent Leak: How AI Agent Surfaces Credentials in Plaintext"
+description: "How an AI agent surfaces credentials in plaintext, the ways it happens, and what to monitor."
 date: 2026-07-31 11:00:00 +0530
 categories: [Security]
 tags: [credentials, mitre-attack, llm]

@@ -1,5 +1,6 @@
 ---
 title: Home Assistant Tapo Integration over Remote
+description: "Reading a remote Tapo H100 hub and its T310 sensors in Home Assistant through the Tapo cloud, no VPN needed."
 date: 2026-12-04 22:00:00 +0530
 categories: [Home Automation]
 tags: [homeassistant, tapo, hacs]

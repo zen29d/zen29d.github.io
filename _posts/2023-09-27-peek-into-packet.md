@@ -1,10 +1,12 @@
 ---
 title: Peek Into Packet
+description: "Turn a Raspberry Pi into a network IDS with Suricata, test it with real alerts, and send them to Wazuh."
 date: 2023-09-27 19:00:00 +0530
-categories: [Lab]
+categories: [Homelab]
 tags: [detection, nids, suricata, homelab, raspberry-pi]
 image:
   path: /assets/images/peek_into_packet/1695761189501.jpg
+  alt: Suricata running on a Raspberry Pi as a network IDS
 ---
 
 Owning a home network may not be at that Risk, but if you are a security enthusiast and own a Raspberry Pi, it's worth implementing the NIDS and observing the suspicious/malicious network communication.
@@ -34,7 +36,7 @@ Search if the package is available for ARM build, you will see the package avail
 ```bash
 apt info suricata -y
 ```
-![](assets/images/peek_into_packet/1695761532162.png)
+![apt info output for the Suricata package](assets/images/peek_into_packet/1695761532162.png)
 
 
 Install the package and enable the suricata service
@@ -61,7 +63,7 @@ Now, restart the service and check the status
 systemctl restart suricata && systemctl status suricata
 ```
 
-![](assets/images/peek_into_packet/1695820971556.png)
+![Suricata service running after restart](assets/images/peek_into_packet/1695820971556.png)
 
 
 Load the rules, it will take some time to complete, depending on the size of the rules
@@ -69,7 +71,7 @@ Load the rules, it will take some time to complete, depending on the size of the
 systemctl stop suricata
 suricata-update -o /etc/suricata/rules
 ```
-![](assets/images/peek_into_packet/1695821084854.png)
+![suricata-update downloading the rule sets](assets/images/peek_into_packet/1695821084854.png)
 
 
 After loading the rules, test the rules. It will provide information about how many rules were loaded and how many failed.
@@ -80,7 +82,7 @@ systemctl start suricate
 ```
 > -v: Verbose,    -T: Test,    -c: Configuration
 {: .prompt-info }
-![](assets/images/peek_into_packet/1695821255705.png)
+![Suricata configuration test passing](assets/images/peek_into_packet/1695821255705.png)
 
 
 ## Trigger the Alerts
@@ -98,7 +100,7 @@ nslookup 3wzn5p2yiumh7akj.onion
 curl http://testmynids.org/uid/index.html
 ```
 
-![](assets/images/peek_into_packet/1695821531732.png)
+![Test traffic: Tor DNS lookup and the testmynids.org request](assets/images/peek_into_packet/1695821531732.png)
 
 
 Check the logs, you will see the alerts related to the above detection 
@@ -107,12 +109,12 @@ Check the logs, you will see the alerts related to the above detection
 tail /var/log/suricata/fast.log
 ```
 
-![](assets/images/peek_into_packet/1695821622903.png)
+![Suricata alerts in fast.log](assets/images/peek_into_packet/1695821622903.png)
 
 
 If Wazuh is available, you can see the Alerts
 
-![](assets/images/peek_into_packet/1695823030039.png)
+![Suricata alerts in the Wazuh dashboard](assets/images/peek_into_packet/1695823030039.png)
 
 DOS Attack
 
@@ -120,7 +122,7 @@ DOS Attack
 hping3 -S --flood -V -p 8000 <IDS_IP>
 ```
 
-![](assets/images/peek_into_packet/1695823146149.png)
+![SYN flood alerts from the hping3 test](assets/images/peek_into_packet/1695823146149.png)
 
 
 ## Install Wazuh Agent (Optional)
@@ -155,12 +157,12 @@ nano /var/ossec/etc/ossec.conf
   <location>/var/log/suricata/eve.json</location>
 </localfile>
 ```
-![](assets/images/peek_into_packet/1695821979958.png)
+![Wazuh agent configuration reading eve.json](assets/images/peek_into_packet/1695821979958.png)
 
 
 Also change the "File Integrity" disabled value from no to yes, since it will create a lot of unnecessary alerts for FIM
 
-![](assets/images/peek_into_packet/1695822171609.png)
+![Wazuh setting to disable file integrity alerts](assets/images/peek_into_packet/1695822171609.png)
 
 
 Enable and start the Wazuh service and verify the service
@@ -180,14 +182,14 @@ By default suricata work as IDS. There are two ways to respond to threats, eithe
 
 Since RPi is low performance computer, you will see some packet drops, though it's tuneable.
 
-![](assets/images/peek_into_packet/1695822661694.png)
+![Suricata stats showing packet drops on the Pi](assets/images/peek_into_packet/1695822661694.png)
 
 
 These are the system performance, you can see the RAM is almost full, and even the temperature of the CPU is High. Through RPi4 we can get better performance since it has higher RAM. To get exact performance metrics, lots of testing is required with multiple parameters.
 
-![](assets/images/peek_into_packet/1695823341506.png)
+![Raspberry Pi memory usage while running Suricata](assets/images/peek_into_packet/1695823341506.png)
 
-![](assets/images/peek_into_packet/1695823353180.png)
+![Raspberry Pi CPU temperature while running Suricata](assets/images/peek_into_packet/1695823353180.png)
 
 
 ## Detection Rules
