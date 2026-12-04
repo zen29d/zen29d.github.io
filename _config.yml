@@ -60,7 +60,7 @@ analytics:
   google:
     id: # fill in your Google Analytics ID
   goatcounter:
-    id: # fill in your GoatCounter ID
+    id: whelkspurs # https://whelkspurs.goatcounter.com
   umami:
     id: # fill in your Umami ID
     domain: # fill in your Umami domain
@@ -74,7 +74,7 @@ analytics:
 
 # Page views settings
 pageviews:
-  provider: # now only supports 'goatcounter'
+  provider: goatcounter # page views on posts (needs "Allow adding visitor counts" in GoatCounter settings)
 
 # Prefer color scheme setting.
 #
