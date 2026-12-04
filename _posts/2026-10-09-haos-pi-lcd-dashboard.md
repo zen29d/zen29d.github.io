@@ -2,7 +2,7 @@
 title: Giving Home Assistant a Face
 date: 2026-10-09 18:00:00 +0530
 categories: [Home Automation]
-tags: [homeassistant, raspberry-pi, haos]
+tags: [homeassistant, raspberry-pi, homelab]
 image:
   path: /assets/images/haos_pi_lcd/cover.png
   alt: HAOS Pi LCD Dashboard showing the System and Devices pages
