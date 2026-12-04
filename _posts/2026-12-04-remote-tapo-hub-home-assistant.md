@@ -2,7 +2,7 @@
 title: Home Assistant Tapo Integration over Remote
 date: 2026-12-04 22:00:00 +0530
 categories: [Home Automation]
-tags: [home-assistant, tapo, tp-link, reverse-engineering, python, hacs]
+tags: [homeassistant, tapo, hacs]
 image:
   path: /assets/images/tapo_remote/cover.png
   alt: Tapo cloud to Home Assistant, with the remote site, Tapo cloud and Home Assistant flow
