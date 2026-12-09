@@ -12,7 +12,7 @@ image:
 
 December 2025's Patch Tuesday had **59** Microsoft CVEs that needed customer action. December 2026's has **1,324**, and the full update guide lists **2,337** once Azure Linux, Edge and third-party components are counted.
 
-Nobody patches 1,324 things on a Tuesday, and nobody needs to: only a few percent are ever exploited. The work is finding those early. This post does it in three passes, with a small script you can run against any month: rank the month on Microsoft's own data, decide the short list with a tree that knows your estate, and watch the near misses.
+Nobody patches 1,324 things on a Tuesday, and nobody needs to: only a few percent are ever exploited. The work is finding those early. We can do it in three passes, using a small script that runs against any month: rank the month on Microsoft's own data, decide the short list with a tree that knows the current estate, and watch the near misses.
 
 ## 01: THE NOISE
 
