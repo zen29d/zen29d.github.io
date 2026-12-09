@@ -18,8 +18,6 @@ Nobody patches 1,324 things on a Tuesday, and nobody needs to: only a few percen
 
 **Most of the list is not your list**
 
-The update guide now carries CVEs from other CNAs for components Microsoft ships, so the total is inflated by design.
-
 | Filter (December 2026) | CVEs left |
 | --- | ---: |
 | Everything in the December update guide | 2,337 |
