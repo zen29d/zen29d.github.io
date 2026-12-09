@@ -6,7 +6,7 @@ categories: [Security]
 tags: [patch-tuesday, vulnerability-management, ssvc, cisa-kev, epss, windows]
 mermaid: true
 image:
-  path: /assets/images/make-sense-of-patch-tuesday/cover.svg
+  path: /assets/images/make-sense-of-patch-tuesday/cover.jpg
   alt: "One dot per Microsoft CVE to act on: 59 in December 2025, 1,324 in December 2026, with the 36 picked on day 0 highlighted"
 ---
 
