@@ -88,8 +88,6 @@ These fields answer "how worried is Microsoft?", not "how worried should *I* be?
 
 ## 05: A RANKING WITH A BUDGET
 
-**Five tiers, one score, a cap per component**
-
 The ranking runs on release day, on Microsoft's data plus known-exploited lists, so it works before any other feed has caught up.
 
 | Tier | Rule | December 2026 |
