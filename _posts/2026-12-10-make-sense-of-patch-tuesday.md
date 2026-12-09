@@ -16,8 +16,6 @@ Nobody patches 1,324 things on a Tuesday, and nobody needs to: only a few percen
 
 ## 01: THE NOISE
 
-**Most of the list is not your list**
-
 | Filter (December 2026) | CVEs left |
 | --- | ---: |
 | Everything in the December update guide | 2,337 |
@@ -37,8 +35,6 @@ And of the 102 Criticals, **38 are Hyper-V**. Critical is a severity label, not 
 
 ## 02: THE GROWTH
 
-**From about 100 a month to about 1,300 a month in half a year**
-
 All counts here come from Microsoft's monthly [CVRF documents](https://api.msrc.microsoft.com/cvrf/v3.0/updates): CVEs Microsoft assigned itself that need customer action, without Azure Linux, Chromium and cloud-only fixes. From 2017 to 2025 the yearly total stayed between about 700 and 1,300 (1,175 in 2025). 2026 stands at 6,668, almost all of it in the second half:
 
 ```mermaid
@@ -54,8 +50,6 @@ June 2026 (203) was already called a record ([Dark Reading](https://www.darkread
 
 ## 03: WHY RANKING IS NO LONGER OPTIONAL
 
-**The monthly count grew more than tenfold in a year. The number of attackers did not.**
-
 I backtested January 2024 to September 2026: 33 months, 5,035 Microsoft CVEs needing action, 116 of them ended up exploited (CISA KEV and similar lists):
 
 - `[FLAGGED]` 69 were exploited when the patch shipped. Microsoft's *Exploited* flag marks every one: easy.
@@ -70,8 +64,6 @@ Against that volume:
 Disclosures grew much faster than exploitation. A team can only look closely at so many CVEs a month, so those few have to be picked on evidence.
 
 ## 04: WHAT MICROSOFT ALREADY TELLS YOU
-
-**Five fields that carry most of the signal**
 
 Every CVE page has fields that do more work than the CVSS number everyone quotes:
 
@@ -174,9 +166,7 @@ headline 5.5       CVE-2026-118158   9.8  Microsoft Exchange Server     Microsof
 
 ## 06: FROM SCORE TO DECISION
 
-**The score is the same for everyone. The decision depends on what you run.**
-
-The score cannot know whether your Exchange faces the internet or whether you run Entra Connect at all. That step is a per-CVE decision against your own estate, and CISA's [SSVC guide](https://www.cisa.gov/sites/default/files/publications/cisa-ssvc-guide%20508c.pdf) is a good model: four questions, no points, four outcomes. **Track**: standard update timelines. **Track\***: the same, but monitor closely. **Attend**: sooner than standard, supervisors involved. **Act**: as soon as possible, leadership involved.
+The score is the same for everyone running it, but it cannot know whether your Exchange faces the internet or whether you run Entra Connect at all. That step is a per-CVE decision against your own estate, and CISA's [SSVC guide](https://www.cisa.gov/sites/default/files/publications/cisa-ssvc-guide%20508c.pdf) is a good model: four questions, no points, four outcomes. **Track**: standard update timelines. **Track\***: the same, but monitor closely. **Attend**: sooner than standard, supervisors involved. **Act**: as soon as possible, leadership involved.
 
 Three questions come from Patch Tuesday data; the fourth, *mission & well-being*, is what makes it your decision:
 
@@ -228,8 +218,6 @@ The lookup, condensed from Table 9 of the guide. Where impact changes the outcom
 
 ## 07: DECEMBER THROUGH THE TREE
 
-**Six CVEs, three different outcomes**
-
 The four *must* CVEs, plus one *headline* and one *top*, for a typical enterprise: Exchange on-prem, IIS facing the internet, Entra Connect syncing identities, Windows 11 laptops.
 
 | CVE | What | Rank | Exploit. | Auto. | Impact | Mission | Outcome |
@@ -251,8 +239,6 @@ What decided nothing: the CVSS score. The three 9.8s ended up on Act twice and A
 
 ## 08: THE ONE THAT CHANGED OVERNIGHT
 
-**HTTP.sys, Tuesday vs Wednesday**
-
 [CVE-2026-145705](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705) shipped as a 7.5 *Important* information disclosure in HTTP.sys: not exploited, not disclosed, *Less Likely*. On Tuesday's facts the ranking was right: an edge component, no login, no click, but only a leak. The script puts it at **#55 of 1,324**, in *watch* (about #180 with component history), nowhere near the top 25.
 
 Then the researchers published it as **iis2bleed** ([Security Affairs](https://securityaffairs.com/205069/hacking/iis2bleed-how-an-http-2-crash-in-windows-became-remote-code-execution-on-iis.html), [CSA](https://labs.cloudsecurityalliance.org/research/csa-research-note-nemesiis-iis2bleed-aspnet-rce-20261209-csa/), [Stingrai](https://www.stingrai.io/blog/iis2bleed-cve-2026-145705-http-sys-check-fix)):
@@ -270,8 +256,6 @@ Same CVE, new facts: technical impact goes to **total** for any site that keeps 
 What did not move: Microsoft's 7.5, and EPSS (1.3% on Dec 9, with almost nothing to go on for a day-old CVE). Searching the CVE id on day one also missed much of the chatter, because people wrote "iis2bleed". What moved it was the watch: a public PoC repository and a [Hacker News thread](https://news.ycombinator.com/item?id=50814259) within hours. With component history it would have sat in *rest*, so run the PoC and KEV checks against the whole month, not just the watch tier.
 
 ## 09: THE WATCH LIST
-
-**Re-run the tree when a signal changes**
 
 The watch list is the *watch* tier plus anything SSVC put on **Track\***. For 90 days, any of these sends a CVE back to the tree (the first two are cheap enough to run against the whole month):
 
