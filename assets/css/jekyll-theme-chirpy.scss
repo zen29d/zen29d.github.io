@@ -41,6 +41,22 @@
   thead th,
   tbody tr td {
     white-space: normal !important;
-    word-break: break-word !important;
+    /* break between words only: break-word let short columns shrink to a few letters ("headli/ne") */
+    word-break: normal !important;
+    overflow-wrap: break-word;
+  }
+
+  /* keep short link text (CVE-2026-145693) whole instead of breaking at the hyphens */
+  td a {
+    white-space: nowrap;
+  }
+
+  /* wide tables (7+ columns): less side padding so the last column still fits */
+  &:has(th:nth-child(7)) {
+    thead th,
+    tbody tr td {
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+    }
   }
 }
