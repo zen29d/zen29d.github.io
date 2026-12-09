@@ -12,7 +12,7 @@ image:
 
 December 2025's Patch Tuesday had **59** Microsoft CVEs that needed customer action. December 2026's has **1,324**, and the full update guide lists **2,337** once Azure Linux, Edge and third-party components are counted.
 
-Nobody patches 1,324 things on a Tuesday, and nobody needs to: only a few percent are ever exploited. The work is finding those early. We can do it in three passes, using a small script that runs against any month: rank the month on Microsoft's own data, decide the short list with a tree that knows the current estate, and watch the near misses.
+Nobody patches 1,324 things on a Tuesday, and nobody needs to: only a few percent are ever exploited. The work is finding those early. I do it in three passes, using a small script that runs against any month: rank the month on Microsoft's own data, decide the short list with a tree that knows the current estate, and watch the near misses.
 
 ## 01: THE NOISE
 
@@ -50,7 +50,7 @@ June 2026 (203) was already called a record ([Dark Reading](https://www.darkread
 
 ## 03: WHY RANKING IS NO LONGER OPTIONAL
 
-I backtested January 2024 to September 2026: 33 months, 5,035 Microsoft CVEs needing action, 116 of them ended up exploited (CISA KEV and similar lists):
+I backtested January 2024 to September 2026: 33 months, 5,035 Microsoft CVEs needing action, of which 116 ended up exploited (CISA KEV and similar lists):
 
 - `[FLAGGED]` 69 were exploited when the patch shipped. Microsoft's *Exploited* flag marks every one: easy.
 - `[LATER]` 47 were exploited **after** the patch, about 1.4 a month. These are what a ranking has to find, and nothing on the list makes them stand out.
@@ -108,11 +108,11 @@ The weights are picked by hand, not fitted: with 47 positives in under three yea
 
 - `[THE CAP]` One month can carry 40 SharePoint CVEs, all inheriting SharePoint's exploit history; without a cap, 14 of December's top 25 were SharePoint. CVEs in one component usually share one fix, so three are enough to get it patched.
 - `[THE BUDGET]` 25 is a choice. In the backtest the top 25 caught 30 of the 47 later-exploited CVEs (37 counting "same component, same month"), the top 40 caught 38. Pick what your team can actually look at.
-- `[THE HEADLINE TIER]` The score predicts *exploitation*, but some CVEs matter because everyone asks about them on Wednesday. December's MsQuic bug ([CVE-2026-135352](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-135352)) is Critical, 9.8, one packet, no login, no click, yet rated *Less Likely* with no exploit history, so it scores around #70. The headline tier takes every such "9.8 shape" in a network-facing service so the loud ones are covered. In the backtest it caught no extra exploited CVEs and cost less than one CVE a month: it exists so they are never *missed*, not because they are likely. File-format bugs (Visio, codecs) scored `AV:N/UI:N` don't count: nobody sends those to a server in one packet.
+- `[THE HEADLINE TIER]` The score predicts *exploitation*, but some CVEs matter because everyone asks about them on Wednesday. December's MsQuic bug ([CVE-2026-135352](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-135352)) is Critical, 9.8, one packet, no login, no click, yet rated *Less Likely* with no exploit history, so with component history counted it lands around #70. The headline tier takes every such "9.8 shape" in a network-facing service so the loud ones are covered. In the backtest it caught no extra exploited CVEs and cost less than one CVE a month: it exists so they are never *missed*, not because they are likely. File-format bugs (Visio, codecs) scored `AV:N/UI:N` don't count: nobody sends those to a server in one packet.
 
 ### Where is CVSS?
 
-Only the vector is in the score; the number just breaks ties. CVSS answers *"how bad if exploited?"*, triage needs *"will it be exploited, and can they reach it here?"* The 87 CVEs that reached CISA KEV in the backtest, by base score:
+Only the vector is in the score; the number just breaks ties. CVSS answers *"how bad if exploited?"*, triage needs *"will it be exploited, and can they reach it here?"* The backtest's 5,035 CVEs by base score, and the 87 that reached CISA KEV:
 
 | CVSS base score | CVEs | Ended up in KEV | Rate | Share of all exploited |
 | --- | ---: | ---: | ---: | ---: |
@@ -245,7 +245,7 @@ Then the researchers published it as **iis2bleed** ([Security Affairs](https://s
 
 - `[MECHANISM]` An HTTP/2 or HTTP/3 request with two byte ranges, one unsatisfiable, makes http.sys read past a cached file. HTTP/1.1 is not affected.
 - `[WHAT LEAKS]` Neighbouring IIS worker memory, which can include `web.config` and its `machineKey`.
-- `[THE CHAIN]` A leaked `machineKey` lets an attacker forge ViewState, which is code execution in the app pool. In the lab: the key in 36 requests, code execution in 39.
+- `[THE CHAIN]` A leaked `machineKey` lets an attacker forge ViewState, which is code execution in the app pool. In the researchers' lab: the key in 36 requests, code execution in 39.
 - `[CONDITIONS]` HTTP/2 or HTTP/3 on (HTTP/2 is the default for HTTPS on IIS 10), 8.3 short names on, `runAllManagedModulesForAllRequests` not true, and an explicit `machineKey` in `web.config`. Only the last is not a default.
 
 Same CVE, new facts: technical impact goes to **total** for any site that keeps its key in `web.config`, and exploitation to **PoC** (a detailed write-up counts in SSVC, and a third-party PoC appeared on GitHub). On an internet-facing server: **Attend**, and the most urgent one on the list, because the fix alone is not the fix:
