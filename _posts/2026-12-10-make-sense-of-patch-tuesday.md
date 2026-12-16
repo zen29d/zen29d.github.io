@@ -7,7 +7,7 @@ tags: [patch-tuesday, vulnerability-management, ssvc, cisa-kev, epss, windows]
 mermaid: true
 image:
   path: /assets/images/make-sense-of-patch-tuesday/cover.jpg
-  alt: "One dot per Microsoft CVE that needs customer action: 59 in December 2025, 1,324 in December 2026, with the 36 picked on day 0 highlighted"
+  alt: "59 in December 2025, 1324 in December 2026, with the 36 picked on day 0"
 ---
 
 December 2025's Patch Tuesday had **59** Microsoft CVEs that needed customer action. December 2026's has **1,324**, and the full update guide lists **2,337** once Azure Linux, Edge and third-party components are counted.
