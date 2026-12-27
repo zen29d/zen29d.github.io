@@ -5,7 +5,9 @@ date: 2025-05-02 20:00:00 +0530
 last_modified_at: 2026-12-27 23:30:00 +0530
 categories: [Security]
 tags: [cisa-kev, vulnerability-management, threat-intelligence, python, sqlite]
-mermaid: true
+image:
+  path: /assets/images/cisa-kev-starting-point/cover.png
+  alt: "A vulnerability feed moving into a local database, then branching into alerts and defensive actions"
 ---
 
 The [CISA Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) answers one useful question: which published vulnerabilities have reliable evidence of exploitation in the wild? I wanted that change signal without checking a web page every morning, so I built a watcher around the public feed.
@@ -30,18 +32,7 @@ A KEV record carries the fields I need for a first decision: CVE ID, vendor, pro
 
 The feed is cumulative. Downloading it tells me the current state; comparing it with the last download tells me what changed.
 
-```mermaid
-flowchart LR
-    CISA[CISA KEV feed] -->|download CSV or JSON| NEW[Current catalog]
-    OLD[Previous local snapshot] --> DIFF{Compare CVE IDs}
-    NEW --> DIFF
-    DIFF -->|first run| BASE[Save baseline]
-    DIFF -->|new IDs| FILTER[Apply product filter]
-    FILTER -->|matching entries| HOOK[Send webhook]
-    NEW --> DB[(SQLite catalog)]
-    DB --> CLI[CLI query and export]
-    DB --> WEB[Experimental web search]
-```
+![Flow diagram of the original CISA KEV tracker: the feed is compared with a previous snapshot, first runs save a baseline, additions pass through a product filter to a webhook, and SQLite supports CLI and web searches.](/assets/images/cisa-kev-starting-point/workflow.svg)
 
 The first-run rule matters. An empty state makes every existing CVE look new. The watcher therefore saves the catalog and sends nothing when no previous snapshot exists. On later runs it compares the `cveID` sets and sends only additions.
 

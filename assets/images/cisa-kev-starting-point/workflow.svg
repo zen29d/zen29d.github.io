@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
+  <title id="title">CISA KEV tracker workflow</title>
+  <desc id="desc">The CISA feed is downloaded and compared with a previous snapshot. A first run saves a baseline without notifying. Later new CVE IDs pass through a product filter to webhooks. The current catalog is also stored in SQLite for CLI queries, export, and experimental web search.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#58a6ff"/>
+    </marker>
+    <style>
+      .bg{fill:#0d1117}.node{fill:#161b22;stroke:#58a6ff;stroke-width:2}.decision{fill:#241d13;stroke:#d29922;stroke-width:2}.output{fill:#12261b;stroke:#3fb950;stroke-width:2}.muted{fill:#8b949e}.title{fill:#f0f6fc;font:700 25px system-ui,sans-serif}.label{fill:#f0f6fc;font:600 18px system-ui,sans-serif}.small{fill:#b1bac4;font:15px system-ui,sans-serif}.edge{fill:none;stroke:#58a6ff;stroke-width:3;marker-end:url(#arrow)}.edge-muted{fill:none;stroke:#8b949e;stroke-width:2.5;marker-end:url(#arrow)}.edge-label{fill:#f0f6fc;font:600 14px system-ui,sans-serif}.lane{fill:#8b949e;font:700 14px system-ui,sans-serif;letter-spacing:1.5px}
+    </style>
+  </defs>
+  <rect class="bg" width="1400" height="760" rx="18"/>
+  <text class="title" x="60" y="58">From catalog change to a local decision</text>
+  <text class="small" x="60" y="88">Original cisakev workflow, May 2025</text>
+
+  <text class="lane" x="60" y="145">CHANGE DETECTION</text>
+  <rect class="node" x="60" y="175" width="205" height="88" rx="12"/>
+  <text class="label" x="162" y="211" text-anchor="middle">CISA KEV feed</text>
+  <text class="small" x="162" y="239" text-anchor="middle">CSV or JSON</text>
+
+  <rect class="node" x="330" y="175" width="205" height="88" rx="12"/>
+  <text class="label" x="432" y="211" text-anchor="middle">Fetch catalog</text>
+  <text class="small" x="432" y="239" text-anchor="middle">Current snapshot</text>
+
+  <path class="decision" d="M700 164 L815 219 L700 274 L585 219 Z"/>
+  <text class="label" x="700" y="212" text-anchor="middle">Previous</text>
+  <text class="label" x="700" y="236" text-anchor="middle">snapshot?</text>
+
+  <rect class="output" x="885" y="105" width="225" height="88" rx="12"/>
+  <text class="label" x="997" y="141" text-anchor="middle">Save baseline</text>
+  <text class="small" x="997" y="169" text-anchor="middle">Send no notification</text>
+
+  <rect class="node" x="885" y="245" width="225" height="88" rx="12"/>
+  <text class="label" x="997" y="281" text-anchor="middle">Compare CVE IDs</text>
+  <text class="small" x="997" y="309" text-anchor="middle">Current vs previous</text>
+
+  <path class="decision" d="M1245 234 L1340 289 L1245 344 L1150 289 Z"/>
+  <text class="label" x="1245" y="282" text-anchor="middle">New</text>
+  <text class="label" x="1245" y="306" text-anchor="middle">IDs?</text>
+
+  <path class="edge" d="M265 219 H330"/>
+  <path class="edge" d="M535 219 H585"/>
+  <path class="edge" d="M772 184 C820 150 836 149 885 149"/>
+  <text class="edge-label" x="819" y="145">No: first run</text>
+  <path class="edge" d="M772 254 C820 286 836 289 885 289"/>
+  <text class="edge-label" x="807" y="280">Yes</text>
+  <path class="edge" d="M1110 289 H1150"/>
+
+  <text class="lane" x="60" y="420">NOTIFICATION PATH</text>
+  <rect class="node" x="775" y="470" width="225" height="88" rx="12"/>
+  <text class="label" x="887" y="506" text-anchor="middle">Product filter</text>
+  <text class="small" x="887" y="534" text-anchor="middle">Blacklist or whitelist</text>
+
+  <rect class="output" x="1080" y="470" width="225" height="88" rx="12"/>
+  <text class="label" x="1192" y="506" text-anchor="middle">HTTPS webhook</text>
+  <text class="small" x="1192" y="534" text-anchor="middle">Only matching additions</text>
+
+  <rect class="node" x="1135" y="375" width="220" height="64" rx="12"/>
+  <text class="label" x="1245" y="402" text-anchor="middle">No change</text>
+  <text class="small" x="1245" y="425" text-anchor="middle">Log and stop</text>
+  <path class="edge" d="M1217 333 V430 H887 V470"/>
+  <text class="edge-label" x="1195" y="375">Yes</text>
+  <path class="edge-muted" d="M1273 333 V375"/>
+  <text class="edge-label" x="1286" y="363">No</text>
+  <path class="edge" d="M1000 514 H1080"/>
+
+  <text class="lane" x="60" y="610">LOCAL RESEARCH PATH</text>
+  <rect class="node" x="330" y="640" width="205" height="78" rx="12"/>
+  <text class="label" x="432" y="674" text-anchor="middle">SQLite catalog</text>
+  <text class="small" x="432" y="700" text-anchor="middle">Local searchable copy</text>
+
+  <rect class="output" x="635" y="640" width="205" height="78" rx="12"/>
+  <text class="label" x="737" y="674" text-anchor="middle">CLI</text>
+  <text class="small" x="737" y="700" text-anchor="middle">Query and export</text>
+
+  <rect class="output" x="940" y="640" width="245" height="78" rx="12"/>
+  <text class="label" x="1062" y="674" text-anchor="middle">Experimental web search</text>
+  <text class="small" x="1062" y="700" text-anchor="middle">Local Flask page</text>
+
+  <path class="edge" d="M432 263 V640"/>
+  <path class="edge" d="M535 679 H635"/>
+  <path class="edge" d="M840 679 H940"/>
+</svg>
