@@ -1,5 +1,5 @@
 ---
-title: Reading a Remote Tapo Hub Through Its Cloud API
+title: "Remote Tapo Hub: Reading Remote Sensors in Home Assistant"
 description: "Reading a remote Tapo H100 hub and its T310 sensors in Home Assistant through the Tapo cloud, no VPN needed."
 date: 2026-12-04 22:00:00 +0530
 last_modified_at: 2026-12-29 16:00:00 +0530
@@ -10,13 +10,13 @@ image:
   alt: Tapo cloud to Home Assistant, with the remote site, Tapo cloud and Home Assistant flow
 ---
 
-I set up a Tapo H100 hub with a couple of T310 sensors on my Tapo cloud account. I pre-configured it with a Wi-Fi name (SSID), then moved it to a remote site with the same SSID, so it could connect directly. But Home Assistant's built-in TP-Link integration[^tplink] only talks to the hub on the local network, so I couldn't add it to HA.
+I set up a Tapo H100 hub with a couple of T310 sensors on my Tapo cloud account. I pre-configured it with a Wi-Fi name (SSID), then moved it to a remote site with the same SSID, so it could connect directly. But Home Assistant's built-in [TP-Link Smart Home integration](https://www.home-assistant.io/integrations/tplink/) only talks to the hub on the local network, so I couldn't add it to HA.
 
 A tunnel or VPN with a small Pi at the remote site would fix it. But the Tapo app shows the temperature from anywhere, so the cloud has it. Why not read it from there?
 
-## Passthrough says "offline"
+## Existing approach 1: Cloud passthrough
 
-TP-Link has no public API. tplink-cloud-api[^cloudapi] logs in like the Android app and sends **passthrough** requests that the cloud relays to a device. Login worked, but every request came back with:
+TP-Link has no public API. [tplink-cloud-api](https://github.com/piekstra/tplink-cloud-api) logs in like the Android app and sends **passthrough** requests that the cloud relays to a device. Login worked, but every request came back with:
 
 ```json
 {"error_code": -20571, "msg": "Device is offline"}
@@ -24,9 +24,9 @@ TP-Link has no public API. tplink-cloud-api[^cloudapi] logs in like the Android 
 
 For every device, even the plug on my desk. The clue was `"accessPlatform": "IOT"` in the device list: current Tapo devices sit on TP-Link's newer IoT platform, which passthrough can't reach.
 
-## The IoT shadows
+## Existing approach 2: App server and IoT shadows
 
-Another project[^shadows] had hit the same wall with Tapo plugs and used an **IoT app server** instead, with the same login token:
+The [solaredge-tplink-control project](https://github.com/Aulig/solaredge-tplink-control) had hit the same wall with Tapo plugs and used an **IoT app server** instead, with the same login token:
 
 | Endpoint | Gives |
 |---|---|
@@ -51,9 +51,9 @@ The account email, password, selected sensor IDs and refreshed session tokens li
 
 After authentication, device operations are limited to `GET /v1/things` and `GET /v1/things/shadows`. Diagnostics remove the account, session, selected IDs and device names. They retain supported sensor readings, model, firmware and online state, so I still check the file before sharing it.
 
-## The integration
+## My solution: Remote Tapo Hub
 
-I wrapped it into a custom integration, **Remote Tapo Hub**[^repo]. The current `1.0.2` release keeps the internal `tapo_remote` domain unchanged, so the public rename does not replace existing config entries, devices or entities:
+I wrapped it into the [Remote Tapo Hub custom integration](https://github.com/zen29d/ha-tapo-remote). The current `1.0.2` release keeps the internal `tapo_remote` domain unchanged, so the public rename does not replace existing config entries, devices or entities:
 
 - Log in from the UI (two-step verification supported) and pick your sensors
 - Each sensor becomes a device: temperature, humidity, battery, connectivity
@@ -77,7 +77,7 @@ _A remote T310: temperature and humidity, plus battery and cloud connectivity_
 ![Options dialog with the sensor list and update interval](/assets/images/tapo_remote/options.png){: w="500" }
 _<kbd>Configure</kbd> picks the sensors and the update interval_
 
-Install it from HACS as a custom repository[^hacs] (`https://github.com/zen29d/ha-tapo-remote`, type **Integration**), restart, then add **Remote Tapo Hub** under <kbd>Settings</kbd> > <kbd>Devices & services</kbd>. Existing installations can update directly to [`1.0.2`][^release] without removing or reconfiguring the integration.
+Install it using [HACS custom repositories](https://hacs.xyz/docs/faq/custom_repositories/) (`https://github.com/zen29d/ha-tapo-remote`, type **Integration**), restart, then add **Remote Tapo Hub** under <kbd>Settings</kbd> > <kbd>Devices & services</kbd>. Existing installations can update directly to [Remote Tapo Hub 1.0.2](https://github.com/zen29d/ha-tapo-remote/releases/tag/1.0.2) without removing or reconfiguring the integration.
 
 > If HA can reach the hub on your network, use the built-in integration. It's local and instant.
 {: .prompt-tip }
@@ -90,12 +90,3 @@ Install it from HACS as a custom repository[^hacs] (`https://github.com/zen29d/h
 The useful result was finding that "offline" described the old passthrough route, not the device. The IoT shadow provides the remote reading, but no timestamp, so cloud `offline` must win over a cached value.
 
 I have tested H100 and T310 only. The other model mappings need reports from physical devices, and TP-Link can change the login or shadow schema without notice. Those are the two things worth watching next.
-
-## References
-
-[^tplink]: Home Assistant, [TP-Link Smart Home integration](https://www.home-assistant.io/integrations/tplink/)
-[^cloudapi]: piekstra, [tplink-cloud-api](https://github.com/piekstra/tplink-cloud-api): Tapo cloud login and request signing (GPL-3.0)
-[^shadows]: Aulig, [solaredge-tplink-control](https://github.com/Aulig/solaredge-tplink-control): IoT app server and device shadows
-[^repo]: zen29d, [ha-tapo-remote](https://github.com/zen29d/ha-tapo-remote): the integration from this post
-[^hacs]: HACS, [Custom repositories](https://hacs.xyz/docs/faq/custom_repositories/)
-[^release]: zen29d, [Remote Tapo Hub 1.0.2](https://github.com/zen29d/ha-tapo-remote/releases/tag/1.0.2)
