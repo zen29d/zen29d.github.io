@@ -43,7 +43,7 @@ One catch: the shadow has no timestamp. My second sensor showed 24.4 °C, which 
 
 ## The trust boundary
 
-![Tapo Remote trust and data flow: Home Assistant authenticates with TP-Link, stores the session locally, and reads metadata and shadow state from the IoT app server.](/assets/images/tapo_remote/data-flow.svg)
+![Remote Tapo Hub trust and data flow: Home Assistant authenticates with TP-Link, stores the session locally, and reads metadata and shadow state from the IoT app server.](/assets/images/tapo_remote/data-flow.svg)
 
 Home Assistant never contacts the remote H100. The hub and its sensors report to TP-Link, then the integration reads that cloud copy over TLS. That removes the remote Pi or VPN, but it makes TP-Link's availability and undocumented API part of the system.
 
@@ -53,7 +53,7 @@ After authentication, device operations are limited to `GET /v1/things` and `GET
 
 ## The integration
 
-I wrapped it into a custom integration, **Tapo Remote (cloud)**[^repo]:
+I wrapped it into a custom integration, **Remote Tapo Hub**[^repo]. The current `1.0.2` release keeps the internal `tapo_remote` domain unchanged, so the public rename does not replace existing config entries, devices or entities:
 
 - Log in from the UI (two-step verification supported) and pick your sensors
 - Each sensor becomes a device: temperature, humidity, battery, connectivity
@@ -68,16 +68,16 @@ What I observed and what I inferred are different:
 | T100, T110 and T300 | Inferred | Entity mapping follows their reported cloud/local-protocol fields |
 | H200 with child sensors | Inferred | The API lists child sensors independently of the hub model |
 
-![Tapo Remote integration page with two sensor devices](assets/images/tapo_remote/integration.png)
+![Remote Tapo Hub integration page with two sensor devices](/assets/images/tapo_remote/integration.png)
 _The integration with both remote sensors as devices_
 
-![Device page of a remote T310 sensor](assets/images/tapo_remote/device.png)
+![Device page of a remote T310 sensor](/assets/images/tapo_remote/device.png)
 _A remote T310: temperature and humidity, plus battery and cloud connectivity_
 
-![Options dialog with the sensor list and update interval](assets/images/tapo_remote/options.png){: w="500" }
+![Options dialog with the sensor list and update interval](/assets/images/tapo_remote/options.png){: w="500" }
 _<kbd>Configure</kbd> picks the sensors and the update interval_
 
-Install it from HACS as a custom repository[^hacs] (`https://github.com/zen29d/ha-tapo-remote`, type **Integration**), restart, then add **Tapo Remote (cloud)** under <kbd>Settings</kbd> > <kbd>Devices & services</kbd>.
+Install it from HACS as a custom repository[^hacs] (`https://github.com/zen29d/ha-tapo-remote`, type **Integration**), restart, then add **Remote Tapo Hub** under <kbd>Settings</kbd> > <kbd>Devices & services</kbd>. Existing installations can update directly to [`1.0.2`][^release] without removing or reconfiguring the integration.
 
 > If HA can reach the hub on your network, use the built-in integration. It's local and instant.
 {: .prompt-tip }
@@ -98,3 +98,4 @@ I have tested H100 and T310 only. The other model mappings need reports from phy
 [^shadows]: Aulig, [solaredge-tplink-control](https://github.com/Aulig/solaredge-tplink-control): IoT app server and device shadows
 [^repo]: zen29d, [ha-tapo-remote](https://github.com/zen29d/ha-tapo-remote): the integration from this post
 [^hacs]: HACS, [Custom repositories](https://hacs.xyz/docs/faq/custom_repositories/)
+[^release]: zen29d, [Remote Tapo Hub 1.0.2](https://github.com/zen29d/ha-tapo-remote/releases/tag/1.0.2)
