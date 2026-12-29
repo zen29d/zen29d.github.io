@@ -15,7 +15,7 @@ timezone: Asia/Kolkata
 
 title: Binary Panda # the main title
 
-tagline: "0x7A656E323964" # it will display as the subtitle
+tagline: "Security research · Electronics" # it will display as the subtitle
 
 description: >- # used by seo meta and the atom feed
   Security research, electronics, and the systems where software meets hardware.
@@ -100,7 +100,7 @@ cdn:
 avatar: https://avatars.githubusercontent.com/u/7904005?s=400&u=2ab9363d208361ab2b1b61d40196fbe09f768a06&v=4
 # The URL of the site-wide social preview image used in SEO `og:image` meta tag.
 # It can be overridden by a customized `page.image` in front matter.
-social_preview_image: /assets/img/social-preview.png # string, local or CORS resources
+social_preview_image: /assets/img/social-preview-v2.png # string, local or CORS resources
 
 # boolean type, the global switch for TOC in posts.
 toc: true
