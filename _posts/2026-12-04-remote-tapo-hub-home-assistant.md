@@ -1,9 +1,10 @@
 ---
-title: Home Assistant Tapo Integration over Remote
+title: Reading a Remote Tapo Hub Through Its Cloud API
 description: "Reading a remote Tapo H100 hub and its T310 sensors in Home Assistant through the Tapo cloud, no VPN needed."
 date: 2026-12-04 22:00:00 +0530
-categories: [Home Automation]
-tags: [homeassistant, tapo, hacs]
+last_modified_at: 2026-12-29 16:00:00 +0530
+categories: [Security, Protocol Research]
+tags: [homeassistant, tapo, cloud-api, protocol-research, hacs]
 image:
   path: /assets/images/tapo_remote/cover.png
   alt: Tapo cloud to Home Assistant, with the remote site, Tapo cloud and Home Assistant flow
@@ -13,7 +14,7 @@ I set up a Tapo H100 hub with a couple of T310 sensors on my Tapo cloud account.
 
 A tunnel or VPN with a small Pi at the remote site would fix it. But the Tapo app shows the temperature from anywhere, so the cloud has it. Why not read it from there?
 
-## Passthrough Says "Offline"
+## Passthrough says "offline"
 
 TP-Link has no public API. tplink-cloud-api[^cloudapi] logs in like the Android app and sends **passthrough** requests that the cloud relays to a device. Login worked, but every request came back with:
 
@@ -23,7 +24,7 @@ TP-Link has no public API. tplink-cloud-api[^cloudapi] logs in like the Android 
 
 For every device, even the plug on my desk. The clue was `"accessPlatform": "IOT"` in the device list: current Tapo devices sit on TP-Link's newer IoT platform, which passthrough can't reach.
 
-## The IoT Shadows
+## The IoT shadows
 
 Another project[^shadows] had hit the same wall with Tapo plugs and used an **IoT app server** instead, with the same login token:
 
@@ -40,14 +41,32 @@ The shadow had exactly what I wanted:
 
 One catch: the shadow has no timestamp. My second sensor showed 24.4 °C, which was my indoor temperature from before it moved. So when the cloud marks a sensor offline, HA shows **unavailable**, never an old number.
 
-## The Integration
+## The trust boundary
+
+![Tapo Remote trust and data flow: Home Assistant authenticates with TP-Link, stores the session locally, and reads metadata and shadow state from the IoT app server.](/assets/images/tapo_remote/data-flow.svg)
+
+Home Assistant never contacts the remote H100. The hub and its sensors report to TP-Link, then the integration reads that cloud copy over TLS. That removes the remote Pi or VPN, but it makes TP-Link's availability and undocumented API part of the system.
+
+The account email, password, selected sensor IDs and refreshed session tokens live in Home Assistant's config entry. The integration does not add another encryption layer, so the Home Assistant configuration directory and backups are credential-bearing data. The app signing keys in the source identify the Android client; they are not my Tapo account credentials.
+
+After authentication, device operations are limited to `GET /v1/things` and `GET /v1/things/shadows`. Diagnostics remove the account, session, selected IDs and device names. They retain supported sensor readings, model, firmware and online state, so I still check the file before sharing it.
+
+## The integration
 
 I wrapped it into a custom integration, **Tapo Remote (cloud)**[^repo]:
 
 - Log in from the UI (two-step verification supported) and pick your sensors
 - Each sensor becomes a device: temperature, humidity, battery, connectivity
 - Read-only, polls every 5 minutes, standard library only
-- Also T100 motion, T110 door and T300 leak (untested, I only own T310s)
+
+What I observed and what I inferred are different:
+
+| Hardware | Status | Basis |
+| --- | --- | --- |
+| H100 with T310 | Tested | Two physical T310 sensors on my account |
+| T315 | Inferred | Uses the same temperature and humidity state fields |
+| T100, T110 and T300 | Inferred | Entity mapping follows their reported cloud/local-protocol fields |
+| H200 with child sensors | Inferred | The API lists child sensors independently of the hub model |
 
 ![Tapo Remote integration page with two sensor devices](assets/images/tapo_remote/integration.png)
 _The integration with both remote sensors as devices_
@@ -66,9 +85,11 @@ Install it from HACS as a custom repository[^hacs] (`https://github.com/zen29d/h
 > This is an unofficial API. It signs requests with the Tapo app's key, and TP-Link can change it any day. Use it for your own devices.
 {: .prompt-warning }
 
-## Wrap Up
+## What remains uncertain
 
-The code was the easy part. The real work was noticing that "offline" was lying, and that the old device list had only half the devices. Thanks to both projects that did the hard digging.
+The useful result was finding that "offline" described the old passthrough route, not the device. The IoT shadow provides the remote reading, but no timestamp, so cloud `offline` must win over a cached value.
+
+I have tested H100 and T310 only. The other model mappings need reports from physical devices, and TP-Link can change the login or shadow schema without notice. Those are the two things worth watching next.
 
 ## References
 
