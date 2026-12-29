@@ -14,8 +14,6 @@ The [CISA Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-ex
 
 The result is [`cisakev`](https://github.com/zen29d/cisakev): a Python watcher, a local SQLite catalog, a CLI, webhook notifications and an experimental web search page. It tells me when CISA adds an entry and lets me search what was already there. It does not know which assets I own, which ones face the internet, or what breaking a patch would cost. That is why KEV is an input to a patch queue, not the queue itself.
 
-> **Project note, 2026-12-27:** I wrote this retrospective on 2026-12-27 and dated it 2025-05-02 to match the original project's completion. It describes the `1.1.1_alpha` code available at that milestone, not the later rebuild. The [May 2025 source snapshot](https://github.com/zen29d/cisakev/tree/8e6b18b) preserves the code discussed here.
-
 ## What the catalog says
 
 CISA does not add a CVE merely because it is severe or has a public proof of concept. [Binding Operational Directive 22-01](https://www.cisa.gov/news-events/directives/bod-22-01-reducing-significant-risk-known-exploited-vulnerabilities) gives three inclusion conditions:
