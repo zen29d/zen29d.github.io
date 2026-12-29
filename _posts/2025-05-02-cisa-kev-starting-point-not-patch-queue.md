@@ -6,8 +6,8 @@ last_modified_at: 2026-12-27 23:30:00 +0530
 categories: [Security]
 tags: [cisa-kev, vulnerability-management, threat-intelligence, python, sqlite]
 image:
-  path: /assets/images/cisa-kev-starting-point/cover.png
-  alt: "A vulnerability feed moving into a local database, then branching into alerts and defensive actions"
+  path: /assets/images/cisa-kev-starting-point/cover-v2.png
+  alt: "Vulnerability records flowing into a local database, then branching into notification and search paths"
 ---
 
 The [CISA Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) answers one useful question: which published vulnerabilities have reliable evidence of exploitation in the wild? I wanted that change signal without checking a web page every morning, so I built a watcher around the public feed.
