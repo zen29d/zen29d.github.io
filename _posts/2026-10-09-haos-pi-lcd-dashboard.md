@@ -2,8 +2,8 @@
 title: Giving Home Assistant a Face
 description: "A small LCD status screen for Home Assistant OS on a Raspberry Pi, with a boot screen and a 1U rack case."
 date: 2026-10-09 18:00:00 +0530
-categories: [Home Automation]
-tags: [homeassistant, raspberry-pi, homelab]
+categories: [Electronics]
+tags: [home-assistant, raspberry-pi]
 image:
   path: /assets/images/haos_pi_lcd/cover.png
   alt: HAOS Pi LCD Dashboard showing the System and Devices pages

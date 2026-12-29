@@ -2,8 +2,8 @@
 title: "How to Make Sense of Patch Tuesday"
 description: "December 2025 had 59 Microsoft CVEs to act on. December 2026 has 1,324. A ranking, a decision tree and a watch list for the few that matter."
 date: 2026-12-10 00:40:00 +0530
-categories: [Security]
-tags: [patch-tuesday, vulnerability-management, ssvc, cisa-kev, epss, windows]
+categories: [Security Research]
+tags: [patch-tuesday, vulnerability-management, cisa-kev]
 mermaid: true
 image:
   path: /assets/images/make-sense-of-patch-tuesday/cover.jpg

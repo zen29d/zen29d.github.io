@@ -3,8 +3,8 @@ title: "Remote Tapo Hub: Reading Remote Sensors in Home Assistant"
 description: "Reading a remote Tapo H100 hub and its T310 sensors in Home Assistant through the Tapo cloud, no VPN needed."
 date: 2026-12-04 22:00:00 +0530
 last_modified_at: 2026-12-29 16:00:00 +0530
-categories: [Security, Protocol Research]
-tags: [homeassistant, tapo, cloud-api, protocol-research, hacs]
+categories: [Electronics, Security Research]
+tags: [home-assistant, tapo, protocol-research]
 image:
   path: /assets/images/tapo_remote/cover.png
   alt: Tapo cloud to Home Assistant, with the remote site, Tapo cloud and Home Assistant flow

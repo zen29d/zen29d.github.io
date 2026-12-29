@@ -2,8 +2,8 @@
 title: NetSupport RAT
 description: "Decoding a NetSupport RAT loader step by step in Python to pull out its hidden URLs and IOCs."
 date: 2024-03-23 11:15:00 +0530
-categories: [Security, Malware]
-tags: [rat, decoding, malware]
+categories: [Security Research]
+tags: [malware, rat]
 image:
   path: /assets/images/netsupport_rat/netsupport_rat_decoding.jpg
   alt: Decoding the NetSupport RAT loader in a Jupyter notebook

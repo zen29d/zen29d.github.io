@@ -3,8 +3,8 @@ title: "CISA KEV Is a Starting Point, Not a Patch Queue"
 description: "I built a small CISA KEV watcher, SQLite catalog and CLI. It catches changes in known exploitation, but the final patch order still belongs to the environment."
 date: 2025-05-02 20:00:00 +0530
 last_modified_at: 2026-12-29 12:00:00 +0530
-categories: [Security]
-tags: [cisa-kev, vulnerability-management, threat-intelligence, python, sqlite]
+categories: [Security Research]
+tags: [cisa-kev, vulnerability-management]
 image:
   path: /assets/images/cisa-kev-starting-point/cover-v3.png
   alt: "CISA KEV: Starting Point, Not a Patch Queue, above records flowing into a local database and notification and search paths"

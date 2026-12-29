@@ -2,8 +2,8 @@
 title: My Weight, Without the Subscription Crap
 description: "Reading a QN-based Bluetooth scale locally in Home Assistant: weigh-ins per person, impedance, and body estimates, with no app or cloud."
 date: 2026-12-13 18:15:00 +0530
-categories: [Home Automation]
-tags: [homeassistant, bluetooth, hacs]
+categories: [Electronics]
+tags: [home-assistant, bluetooth]
 image:
   path: /assets/images/qn_scale/cover.jpg
   alt: A scale app with a big subscription card first and the weight second, the subscription crossed out, next to a scale that simply shows the weight
