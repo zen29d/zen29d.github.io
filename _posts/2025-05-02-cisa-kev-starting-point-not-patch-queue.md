@@ -2,7 +2,7 @@
 title: "CISA KEV Is a Starting Point, Not a Patch Queue"
 description: "I built a small CISA KEV watcher, SQLite catalog and CLI. It catches changes in known exploitation, but the final patch order still belongs to the environment."
 date: 2025-05-02 20:00:00 +0530
-last_modified_at: 2026-12-27 23:30:00 +0530
+last_modified_at: 2026-12-29 12:00:00 +0530
 categories: [Security]
 tags: [cisa-kev, vulnerability-management, threat-intelligence, python, sqlite]
 image:
@@ -14,7 +14,7 @@ The [CISA Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-ex
 
 The result is [`cisakev`](https://github.com/zen29d/cisakev): a Python watcher, a local SQLite catalog, a CLI, webhook notifications and an experimental web search page. It tells me when CISA adds an entry and lets me search what was already there. It does not know which assets I own, which ones face the internet, or what breaking a patch would cost. That is why KEV is an input to a patch queue, not the queue itself.
 
-> **Project note, 2026-12-27:** This article describes the original `1.1.1_alpha` implementation completed in May 2025. The repository has since been rebuilt. The [May 2025 source snapshot](https://github.com/zen29d/cisakev/tree/8e6b18b) preserves the version discussed here.
+> **Project note, 2026-12-27:** I wrote this retrospective on 2026-12-27 and dated it 2025-05-02 to match the original project's completion. It describes the `1.1.1_alpha` code available at that milestone, not the later rebuild. The [May 2025 source snapshot](https://github.com/zen29d/cisakev/tree/8e6b18b) preserves the code discussed here.
 
 ## What the catalog says
 
@@ -103,11 +103,11 @@ My operational sequence is therefore:
 
 CISA's own vulnerability-management guidance makes the same separation: use KEV and other threat intelligence for observed exploitation, then combine that with asset criticality and a prioritization method such as [Stakeholder-Specific Vulnerability Categorization](https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc).
 
-## What this first version does not prove
+## What the KEV signal cannot prove
 
-The tool observes changes in a public catalog. It does not detect exploitation in my network. A webhook is not an incident alert, and a missing CVE is not evidence that a vulnerability is safe.
+A new KEV entry means CISA has accepted reliable evidence of exploitation in the wild. It does not prove exploitation occurred in my network. A webhook is not an incident alert, and a missing CVE is not evidence that a vulnerability is safe.
 
-This first version also has ordinary prototype boundaries:
+The watcher also has clear technical boundaries:
 
 - Feed fields are accepted as published; there is no schema validation layer.
 - New CVE IDs are detected, but corrections to an existing record are not highlighted separately.
